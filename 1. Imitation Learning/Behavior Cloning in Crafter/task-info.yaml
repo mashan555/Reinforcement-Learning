@@ -24,8 +24,9 @@ files:
     visible: true
     is_binary: true
     learner_created: false
-status: Failed
+status: Unchecked
 feedback:
-  message: Error during execution
-  time: "Sun, 15 Nov 2026 20:07:49 UTC"
+  message: "No tests have run. For more information, see <a href=\"https://plugins.jetbrains.com/plugin/10081-jetbrains-academy/docs/troubleshooting-guide.html#no_tests_have_run\"\
+    >the Troubleshooting guide</a>"
+  time: "Mon, 16 Nov 2026 21:37:44 UTC"
 record: -1
