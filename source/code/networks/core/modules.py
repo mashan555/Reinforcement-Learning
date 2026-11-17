@@ -34,6 +34,8 @@ class Residual(nn.Module):
             self,
             block: nn.Module):
         super().__init__()
+        ## YOUR CODE HERE
+        ## Initialize the necessary layers
         self.block = block
         if block.in_channels == block.out_channels:
             self.bypass = nn.Identity()
@@ -44,6 +46,8 @@ class Residual(nn.Module):
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
         signal = x
+        ## YOUR CODE HERE
+        ## Code the forward pass
         if self._channelwise:
             shortcut = self.bypass(signal.movedim(1, -1)).movedim(-1, 1)
         else:
@@ -100,6 +104,8 @@ class Bottleneck(nn.Module):
         super().__init__()
         self.in_channels = in_channels
         self.out_channels = out_channels
+        ## YOUR CODE HERE
+        ## Initialize the necessary layers
         mid_channels = int(in_channels * bottleneck)
         self.layers = nn.Sequential(
             norm_layer(in_channels),
@@ -114,6 +120,8 @@ class Bottleneck(nn.Module):
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
         signal = x
+        ## YOUR CODE HERE
+        ## Code the forward pass
         signal = self.layers(signal)
         return signal
 
@@ -154,6 +162,8 @@ class ResNet(nn.Module):
         self.n_channels = n_channels
         self.n_modules = n_modules
 
+        ## YOUR CODE HERE
+        # Initialize the necessary layers
         for i, channels in enumerate(n_channels):
             for _ in range(n_modules[i]):
                 self.layers.append(Residual(Bottleneck(channels, channels, **kwargs)))
@@ -163,6 +173,8 @@ class ResNet(nn.Module):
 
     def __call__(self, x: torch.Tensor) -> torch.Tensor:
         signal = x
+        ## YOUR CODE HERE
+        # Code forward pass
         signal = self.layers(signal)
         return signal
 

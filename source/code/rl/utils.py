@@ -52,6 +52,8 @@ def sample_action(logits, T=1.0):
     int
         Index of the chosen action.
     """
+    ## YOUR CODE HERE
+    # Implement the sampling procedure below
     logits = torch.as_tensor(logits, dtype=torch.float32)
     if T <= 0:
         action = int(torch.argmax(logits))

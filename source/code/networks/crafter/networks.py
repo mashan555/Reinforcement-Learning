@@ -68,6 +68,8 @@ class ConvNet(nn.Module):
             raise ValueError(f"head must be 'mean' or 'flatten', got {head!r}.")
         self.head = head
         self.num_actions = num_actions
+        ## YOUR CODE HERE
+        ## Initialize the necessary layers
         self.embedder = nn.Conv2d(in_channels, mid_channels, kernel_size=1)
         self.body = source.code.networks.core.modules.ResNet([mid_channels], **kwargs)
         if head == "mean":
@@ -88,6 +90,8 @@ class ConvNet(nn.Module):
         torch.Tensor
             Logits of shape ``(N, num_actions)``.
         """
+        ## YOUR CODE HERE
+        ## Code the forward pass of the network
         features = self.body(self.embedder(signal))
         if self.head == "mean":
             features = features.mean(dim=(2, 3))
